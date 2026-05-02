@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CpEMovie - Movie Streaming</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Netflix+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <h2>CpEMovie</h2>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search for movies, TV shows, or series...">
+                <div id="searchSuggestions" class="search-suggestions"></div>
+                <button id="searchBtn">Search</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1 id="heroTitle">Featured Movie</h1>
+            <p id="heroDescription"></p>
+            <div class="hero-buttons">
+                <button class="btn-play" onclick="playHeroVideo()">▶ Play</button>
+                <button class="btn-info" onclick="showInfo()">More Info</button>
+            </div>
+            <div class="hero-slide-controls">
+                <button class="hero-slide-btn" onclick="prevHeroMovie()">&#10094;</button>
+                <button class="hero-slide-btn" onclick="nextHeroMovie()">&#10095;</button>
+            </div>
+        </div>
+        <div class="hero-overlay"></div>
+    </section>
+
+    <!-- Movie Rows -->
+    <main class="main-content">
+        <div class="row" id="trending">
+            <div class="row-header">
+                <h2>Trending Now</h2>
+                <div class="row-controls">
+                    <button class="row-nav row-nav-left" data-target="trendingPosters">&#10094;</button>
+                    <button class="row-nav row-nav-right" data-target="trendingPosters">&#10095;</button>
+                </div>
+            </div>
+            <div class="row-posters" id="trendingPosters"></div>
+        </div>
+
+        <div class="row" id="top-rated">
+            <div class="row-header">
+                <h2>Top Rated</h2>
+                <div class="row-controls">
+                    <button class="row-nav row-nav-left" data-target="topRatedPosters">&#10094;</button>
+                    <button class="row-nav row-nav-right" data-target="topRatedPosters">&#10095;</button>
+                </div>
+            </div>
+            <div class="row-posters" id="topRatedPosters"></div>
+        </div>
+
+        <div class="row" id="popular">
+            <div class="row-header">
+                <h2>Popular Movies</h2>
+                <div class="row-controls">
+                    <button class="row-nav row-nav-left" data-target="popularPosters">&#10094;</button>
+                    <button class="row-nav row-nav-right" data-target="popularPosters">&#10095;</button>
+                </div>
+            </div>
+            <div class="row-posters" id="popularPosters"></div>
+        </div>
+
+        <div class="row" id="search-results" style="display: none;">
+            <div class="row-header">
+                <h2>Search Results</h2>
+                <div class="row-controls">
+                    <button class="row-nav row-nav-left" data-target="searchPosters">&#10094;</button>
+                    <button class="row-nav row-nav-right" data-target="searchPosters">&#10095;</button>
+                </div>
+            </div>
+            <div class="row-posters" id="searchPosters"></div>
+        </div>
+    </main>
+
+    <!-- Modal for Movie Info -->
+    <div class="modal" id="movieModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
